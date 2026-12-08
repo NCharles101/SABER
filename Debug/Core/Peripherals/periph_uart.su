@@ -1,4 +1,0 @@
-../Core/Peripherals/periph_uart.c:29:6:periph_uart_init	24	static
-../Core/Peripherals/periph_uart.c:50:6:periph_uart_handle_tx_int_data	16	static
-../Core/Peripherals/periph_uart.c:61:6:periph_uart_handle_rx_int_data	32	static
-../Core/Peripherals/periph_uart.c:104:6:periph_uart_send_tx_data	24	static

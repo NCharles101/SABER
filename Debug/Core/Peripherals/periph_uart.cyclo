@@ -1,0 +1,4 @@
+../Core/Peripherals/periph_uart.c:29:6:periph_uart_init	3
+../Core/Peripherals/periph_uart.c:50:6:periph_uart_handle_tx_int_data	2
+../Core/Peripherals/periph_uart.c:61:6:periph_uart_handle_rx_int_data	4
+../Core/Peripherals/periph_uart.c:104:6:periph_uart_send_tx_data	2

@@ -1,0 +1,7 @@
+../Core/UserDrivers/mpu6050.c:32:6:mpu6050_init	5
+../Core/UserDrivers/mpu6050.c:83:9:mpu6050_get_x_axis_data	2
+../Core/UserDrivers/mpu6050.c:99:9:mpu6050_get_y_axis_data	2
+../Core/UserDrivers/mpu6050.c:115:9:mpu6050_get_z_axis_data	2
+../Core/UserDrivers/mpu6050.c:133:6:get_who_am_i	2
+../Core/UserDrivers/mpu6050.c:151:9:read_regsiter	1
+../Core/UserDrivers/mpu6050.c:165:6:write_regsiter	1

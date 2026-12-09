@@ -9,7 +9,7 @@
 #ifndef APP_H
 #define APP_H
 
-void app_init(void);   /* runs once at startup */
-void app_loop(void);   /* runs over and over inside while(1) */
+void app_init(void);          /* hardware setup, called before the RTOS starts */
+void app_start_tasks(void);   /* creates queues + tasks, called before osKernelStart() */
 
 #endif /* APP_H */

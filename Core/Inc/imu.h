@@ -4,8 +4,7 @@
  * Minimal MPU6050 driver for the Saber balancing robot.
  * Uses the HAL I2C handle hi2c1 created by CubeMX (I2C1 on PB6/PB7).
  * 
- * Trying to fix IMU stuck bug due to giving up instantly. I need a panick button
- * 
+ * Will try to fix stuck failing IMU
  */
 
 #ifndef IMU_H

@@ -21,6 +21,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include <std.ioh>
 
 /* USER CODE END Includes */
 
@@ -60,7 +61,11 @@ static void MX_GPIO_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
+int __io_putchar(int ch)
+{
+    HAL_UART_Transmit(&huart2, (uint8_t *)&ch, 1, HAL_MAX_DELAY);
+    return ch;
+}
 /* USER CODE END 0 */
 
 /**
@@ -93,7 +98,31 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
+setvbuf(stdout, NULL, _IONBF, 0);   /* send each character right away, no buffering */
 
+  printf("\r\n=== Saber boot ===\r\n");
+
+  /* Ask every possible I2C address "are you there?" */
+  printf("Scanning I2C1...\r\n");
+  int found = 0;
+  for (uint8_t addr = 1; addr < 128; addr++)
+  {
+      if (HAL_I2C_IsDeviceReady(&hi2c1, addr << 1, 2, 10) == HAL_OK)
+      {
+          printf("  Device found at 0x%02X\r\n", addr);
+          found++;
+      }
+  }
+  if (found == 0)
+  {
+      printf("  No devices found. Check wiring/power.\r\n");
+  }
+
+  /* Read the MPU6050's ID register (0x75) */
+  uint8_t who = 0;
+  HAL_StatusTypeDef st = HAL_I2C_Mem_Read(&hi2c1, 0x68 << 1, 0x75,
+    I2C_MEMADD_SIZE_8BIT, &who, 1, 100);
+  printf("WHO_AM_I read: status=%d value=0x%02X (expect 0x68)\r\n", st, who);
   /* USER CODE END 2 */
 
   /* Initialize leds */

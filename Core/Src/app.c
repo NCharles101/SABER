@@ -99,7 +99,8 @@ void app_init(void)
     if (imu_init())
         printf("IMU init OK\r\n");
     else
-        printf("IMU init FAILED\r\n");
+        printf("IMU init FAILED at step %u (WHO_AM_I=0x%02X)\r\n",
+            imu_fail_step(), imu_who_am_i());
 
     printf("Calibrating gyro, keep the robot still...\r\n");
     if (tilt_init())

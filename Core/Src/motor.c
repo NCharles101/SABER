@@ -22,11 +22,11 @@
  *               both wheels spin at the same top speed.
  *   *_INVERT  : 1 if that wheel spins backward when told to go forward
  * ------------------------------------------------------------------------- */
-#define LEFT_MIN_PWM    2900
+#define LEFT_MIN_PWM    2600
 #define LEFT_MAX_PWM    4199
 #define LEFT_INVERT     0
 
-#define RIGHT_MIN_PWM   2800
+#define RIGHT_MIN_PWM   2500
 #define RIGHT_MAX_PWM   4099
 #define RIGHT_INVERT    0
 

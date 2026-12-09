@@ -26,6 +26,8 @@
 #define TELEM_EVERY         20      /* telemetry every 20 control cycles = 10 Hz */
 #define IMU_TIMEOUT_MS      50      /* no angle for this long = IMU problem: motors off */
 
+#define ERROR_DEADZONE      0.5f    /* degrees: smaller errors than this = no correction */
+
 #define FALL_ANGLE_DEG      45.0f   /* past this, the robot has fallen: motors off */
 #define ARM_ANGLE_DEG       5.0f    /* must be held this close to upright to (re)start */
 
@@ -43,10 +45,10 @@
 /* ------------------------------- Tuning ----------------------------------
  * Change one value at a time, rebuild, run, and watch how it behaves. I am cooked
  * ------------------------------------------------------------------------- */
-#define KP          60.0f   /* effort per degree of tilt (effort range is +/-1000) */
+#define KP          30.0f   /* effort per degree of tilt (effort range is +/-1000) */
 #define KI          0.0f    /* effort per (degree * second) */
 #define KD          0.0f    /* effort per (degree / second) */
-#define SETPOINT    0.0f    /* angle where the robot actually balances */
+#define SETPOINT    2.5f    /* angle where the robot actually balances */
 
 /* ----------------------------- Messages ----------------------------------- */
 typedef struct {
@@ -223,6 +225,10 @@ static void control_task(void *arg)
 
             float out = KP * error + KI * integral + KD * derivative;
             out *= BALANCE_SIGN;
+
+            if (error > -ERROR_DEADZONE && error < ERROR_DEADZONE){
+                out = 0.0f;     /* close enough to balanced: don't twitch */
+        }
 
             left = right = to_effort(out);
         }

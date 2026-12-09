@@ -58,7 +58,7 @@ bool imu_init(void)
 
     /* 4. Ranges: gyro +/-500 deg/s, accel +/-4 g */
     if (!write_reg(REG_GYRO_CONFIG, 0x08)) return false;
-    if (!write_reg(REG_ACCEL_CONFIG, 0x10)) return false;
+    if (!write_reg(REG_ACCEL_CONFIG, 0x08)) return false;
 
     return true;
 }

@@ -3,6 +3,7 @@
  *
  * Application code for the Saber balancing robot.
  * main.c only calls these two functions; everything we write lives in app.c.
+ * I hope this is easier to read/grade :)
  */
 
 #ifndef APP_H

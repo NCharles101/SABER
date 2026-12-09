@@ -1,7 +1,7 @@
 /*
  * imu.h
  *
- * Minimal MPU6050 driver for the Saber balancing robot.
+ * Minimal MPU6050 driver for the Saber balancing robot. I love it's name so much
  * Uses the HAL I2C handle hi2c1 created by CubeMX.
  */
 
